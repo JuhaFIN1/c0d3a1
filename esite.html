@@ -405,7 +405,7 @@
     justify-content: center;
     gap: 1rem;
     flex-wrap: nowrap;
-    overflow-x: auto;
+    min-width: 0;
   }
 
   .arch-node {
@@ -735,7 +735,7 @@
 
   .compare-wrap {
     margin-top: 3rem;
-    overflow-x: auto;
+    overflow-x: hidden;
     border-radius: 20px;
     border: 1px solid var(--border);
   }
@@ -920,6 +920,43 @@
     opacity: 1;
     transform: translateY(0);
   }
+  /* Ei vaakavieritystä: vertailutaulukko pinotaan korteiksi ja arkkitehtuuri pystyyn kapealla */
+  .compare-wrap { overflow-x: hidden; }
+  .compare-table { min-width: 0; }
+  .compare-table th, .compare-table td { overflow-wrap: anywhere; }
+  .arch-diagram { overflow-x: hidden; min-width: 0; }
+  .arch-node { min-width: 0; }
+  @media (max-width: 760px) {
+    .arch-diagram { flex-direction: column; align-items: stretch; padding: 1.5rem 1rem; }
+    .arch-arrow { transform: rotate(90deg); align-self: center; }
+    .arch-arrow span { display: none; }
+    .compare-table, .compare-table thead, .compare-table tbody, .compare-table tr, .compare-table th, .compare-table td { display: block; width: 100%; }
+    .compare-table thead { display: none; }
+    .compare-table tbody tr { padding: 0.6rem 0; }
+    .compare-table td { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; text-align: right; padding: 0.4rem 1rem; white-space: normal; }
+    .compare-table td:first-child { display: block; white-space: normal; text-align: left; font-size: 0.9rem; padding-top: 0.6rem; }
+    .compare-table td:not(:first-child)::before { color: var(--text); font-weight: 600; font-size: 0.75rem; text-align: left; flex: 0 1 auto; min-width: 0; }
+    .compare-table td:nth-child(2)::before { content: "C0D3A1"; color: var(--cyan); }
+    .compare-table td:nth-child(3)::before { content: "ChatGPT Plus"; }
+    .compare-table td:nth-child(4)::before { content: "Claude Pro"; }
+    .compare-table td:nth-child(5)::before { content: "GitHub Copilot"; }
+    .compare-table td:nth-child(6)::before { content: "Cursor AI"; }
+    .compare-table td:nth-child(7)::before { content: "Ollama / LM Studio"; }
+  }
+  nav { flex-wrap: wrap; gap: 0.5rem; }
+  .nav-right { flex-wrap: wrap; min-width: 0; }
+  .features-grid { grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr)); }
+  .roadmap-content { min-width: 0; overflow-wrap: anywhere; }
+  @media (max-width: 560px) {
+    nav, nav.scrolled { padding-left: 1rem; padding-right: 1rem; }
+    .nav-right { gap: 0.6rem; }
+    .nav-cta { padding: 0.45rem 1rem; font-size: 0.85rem; }
+    .lang-btn button { padding: 0.35rem 0.7rem; }
+    .roadmap-item { flex-direction: column; gap: 0.75rem; }
+    .feat-card { padding: 1.2rem; }
+  }
+  .cta-section { overflow: hidden; }
+  .cta-glow { max-width: 100%; }
 </style>
 </head>
 <body>
